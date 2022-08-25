@@ -151,4 +151,4 @@ none
 ## Release Notes
 
 ## Version 1.0.0 Release Notes
-* Initial extension, with partial support for XXXXXXXX     
+* Initial extension, with partial support for IBM.Data.DB2.DB2DataAdapter, IBM.Data.DB2.DB2Command , IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2DataAdapter, and IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2Command classes   
