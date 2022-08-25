@@ -1,0 +1,154 @@
+Welcome to the com.castsoftware.uc.ibm.data.db2.blackboxing wiki!
+>Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
+The extension is published under GNU LGPL v3 open source license
+
+
+# Table of content
+- [Introduction](#introduction)
+- [In what situation should you install this extension?](#situation)
+- [CAST AIP versions compatibility](#AIPcompatibility)
+- [Supported DBMS servers](#SupportedDBMS)
+- [Configuration instructions](#Configuration)
+- [Operation instructions](#Operation)
+   - [Source preparation and analysis configuration instructions](#preparation)
+   - [Analysis processing](#Analysis)
+   - [Checks to be performed upon analysis](#Checks)
+- [What results can you expect?](#expect)
+   - [List of quality rules](#rules)
+- [Known issues](#KnownIssues)
+- [Limitations and potential enhancements](#Limitations)
+
+<a name="introduction"></a>
+# Introduction 
+This extension provides blackbox files used for C/S link resolution inside the .NET analyzer, as well as User Input Data Flow Security Analyzer.     
+This must be used even when the Dataflow Analyzer is not enabled, since .NET Analyzer uses CASTIL for accurate C/S links resolution (dataflow mode).      
+
+<a name="situation"></a>
+# In what situation should you install this extension?
+When your .NET application uses `IBM.Data.DB2` (the namespace for IBM Data Server Provider for .NET) as a persistence layer.    
+This can be detected with both a reference to a NuGet package in .csproj file:   
+`<Reference Include="IBM.Data.DB2, Version=9.7.4.4, Culture=neutral, PublicKeyToken=7c307b91aa13d208, processorArchitecture=AMD64">`  
+and/or any other references to Nuget packages or assemblies of the supported libraries.   
+
+and with the using clause in .cs code file :   
+`IBM.Data.DB2;`  
+   
+How can one notice such a configuration is required ?   
+When a IBM Data Server Provider for .NET provider persistence method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
+ [MySql.Data]MySql.Data.MySqlClient.MySqlCommand.+ctor([mscorlib]System.String,[MySql.Data]MySql.Data.MySqlClient.MySqlConnection)   
+ [MySql.Data]MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQuery()   
+similar for  [IBM.Data.DB2] symbols...  
+(and more...) 
+
+
+It means the methods are external (no implementation = no .cs files) and no definition exist for the method's semantic.   
+These persistence / data access methods need a definition for the security analyzer to start a flaw search: this a Database.write type of method, access the database.     
+
+   
+
+**List of supported libraries and classes** (partial support) for the last release :    
+
+| Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
+| -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
+| IBM Data Server Provider for .NET | IBM.Data.DB2.DB2DataAdapter, DB2Command     | Not yet | Not yet |
+| IBM Data Server Provider for .NET | IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2DataAdapter, DB2Command| Not yet | Not yet |
+
+**Upside** (not yet supported) :  
+| Library name             | namespace or class               | support                           |
+| -------------------------|:-------------------------------- |:--------------------------------- |
+|                          |                                  |                                   |  
+
+
+<a name="AIPcompatibility"></a>
+# CAST AIP versions compatibility
+
+This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
+
+<a name="SupportedDBMS"></a>
+# Supported DBMS servers
+
+This extension is compatible with the following DBMS servers (hosting the Analysis Service):
+
+| CAST AIP release       | CSS3 and CSS4 | Oracle | Microsoft |
+| -----------------------|:----:|:------:|:--------: |
+| All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)    | 
+
+
+<a name="Configuration"></a>
+# Configuration instructions
+
+Once registered, this extension is integrated to the normal process of CAST analysis.
+
+<a name="Operation"></a>
+# Operation instructions
+
+<a name="preparation"></a>
+## Source preparation and analysis configuration instructions
+Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)
+
+<a name="Analysis"></a>
+## Analysis processing
+
+Analysis will be conducted as follow:       
+Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)    
+You should define all methods encountered in the dataflow search, unless they will stop the search.    
+
+<a name="Checks"></a>
+## Checks to be performed upon analysis
+
+As for any analysis, the following checks must be performed in order to ensure correct results:       
+* Check the logs described below:     
+**SecurityAnalyzer.log**     
+1) Check that the 2 custom blackbox files named **`IBM.Data.DB2.1.0.0`** and **`IBM.Data.InformixIBM.Data.DB2.1.0.0`** (version will vary) has been loaded correctly as follow:              
+
+2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ibm.data.db2.blackboxing.1.0.0\configuration\blackboxes\IBM.Data.DB2.blackbox.xml    
+2020-09-03 08:56:56,403 [1] INFO  Validating IBM.Data.DB2.1.0.0   
+2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ibm.data.db2.blackboxing.1.0.0\configuration\blackboxes\IBM.Data.InformixIBM.Data.DB2.blackbox.xml      
+2020-09-03 08:56:56,403 [1] INFO  Validating IBM.Data.InformixIBM.Data.DB2.1.0.0       
+
+
+Please note that the .Net Analyzer (as of 1.4.10-funcrel) still produces a WARN message for this loading each target method definition (while DataflowRunner does not) :    
+2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0), several times.      
+
+
+2) Check that the search **!!!Process flaw 7 of 25: SQL injection & Second order SQL injection & SQL injection through API requests (target=Database.write)** has couple of entrypoints (the number of calls to database target methods (sqlexecute, queryXYZ,...). This is the number of flaw searches.     
+**`Tested= 0 entrypoints, Found= 0 flaws`**     (or very low number of targets) would be the sign that either the application does not use any support MySQL provider directly, or that the blackbox did not apply correctly.    
+
+
+
+<a name="expect"></a>
+# What results can you expect?
+
+Flaw searches for following QRs will be enabled for .NET applications using one of the supported MySQL provider libraries.     
+"Avoid SQL injection vulnerabilities"     
+"Avoid second order SQL injection"     
+"Avoid SQL injection vulnerabilities through API requests"     
+
+Less unsure links submitted to ALV (Automatic Link Validator) and DLM (if ALV fails to ignore them, and thus skip them) thanks to the `useLink` param (Database target is the same as useLink param).
+       
+
+Starting from these newly defined targets, the searches will try to resolve the parameters and eventually find a tainted input.      
+
+<a name="rules"></a>
+## List of quality rules
+
+none
+
+
+<a name="KnownIssues"></a>
+# Known issues
+
+- none
+
+<a name="Limitations"></a>
+# Limitations and potential enhancements
+
+- define additional methods (see comments in blackbox files)
+- methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
+
+   
+
+## Release Notes
+
+## Version 1.0.0 Release Notes
+* Initial extension, with partial support for XXXXXXXX     
