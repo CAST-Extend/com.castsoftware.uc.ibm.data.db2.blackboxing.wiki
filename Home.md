@@ -53,9 +53,8 @@ These persistence / data access methods need a definition for the security analy
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
-| IBM Data Server Provider for .NET | IBM.Data.DB2.DB2DataAdapter, DB2Command     | Not yet | Not yet |
-| IBM Data Server Provider for .NET | Data.Informix.IfxCommand,   _IfxDataAdapter_     | Not yet | Not yet |
-| IBM Data Server Provider for .NET | _IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2Command, DB2DataAdapter_ | Not yet | Not yet |
+| IBM Data Server Provider for .NET | IBM.Data.DB2.DB2Command, DB2DataAdapter           | Not yet | Not yet |
+| IBM Data Server Provider for .NET | IBM.Data.Informix.IfxCommand,   _IfxDataAdapter_  | Not yet | Not yet |
 
 **Upside** (not yet supported) :  
 | Library name             | namespace or class               | support                           |
@@ -103,12 +102,12 @@ You should define all methods encountered in the dataflow search, unless they wi
 As for any analysis, the following checks must be performed in order to ensure correct results:       
 * Check the logs described below:     
 **SecurityAnalyzer.log**     
-1) Check that the 2 custom blackbox files named **`IBM.Data.DB2.1.0.0`** and **`IBM.Data.InformixIBM.Data.DB2.1.0.0`** (version will vary) has been loaded correctly as follow:              
+1) Check that the 2 custom blackbox files named **`IBM.Data.DB2.1.0.0`** and **`IBM.Data.Informix.1.0.0`** (version will vary) has been loaded correctly as follow:              
 
 2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ibm.data.db2.blackboxing.1.0.0\configuration\blackboxes\IBM.Data.DB2.blackbox.xml    
 2020-09-03 08:56:56,403 [1] INFO  Validating IBM.Data.DB2.1.0.0   
-2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ibm.data.db2.blackboxing.1.0.0\configuration\blackboxes\IBM.Data.InformixIBM.Data.DB2.blackbox.xml      
-2020-09-03 08:56:56,403 [1] INFO  Validating IBM.Data.InformixIBM.Data.DB2.1.0.0       
+2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ibm.data.db2.blackboxing.1.0.0\configuration\blackboxes\IBM.Data.Informix.blackbox.xml      
+2020-09-03 08:56:56,403 [1] INFO  Validating IBM.Data.Informix.1.0.0       
 
 
 Please note that the .Net Analyzer (as of 1.4.10-funcrel) still produces a WARN message for this loading each target method definition (while DataflowRunner does not) :    
@@ -155,4 +154,4 @@ none
 ## Release Notes
 
 ## Version 1.0.0 Release Notes
-* Initial extension, with partial support for IBM.Data.DB2.DB2DataAdapter, IBM.Data.DB2.DB2Command , IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2DataAdapter, and IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2Command classes   
+* Initial extension, with partial support for IBM.Data.DB2.DB2DataAdapter, IBM.Data.DB2.DB2Command , IBM.Data.Informix.IfxCommand classes   
