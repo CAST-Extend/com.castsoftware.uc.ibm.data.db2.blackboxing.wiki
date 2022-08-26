@@ -26,18 +26,21 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 <a name="situation"></a>
 # In what situation should you install this extension?
 When your .NET application uses `IBM.Data.DB2` (the namespace for IBM Data Server Provider for .NET) as a persistence layer.    
-This can be detected with both a reference to a NuGet package in .csproj file:   
+This can be detected with both a reference to and assemby or to a NuGet package in .csproj file:   
 `<Reference Include="IBM.Data.DB2, Version=9.7.4.4, Culture=neutral, PublicKeyToken=7c307b91aa13d208, processorArchitecture=AMD64">`  
-and/or any other references to Nuget packages or assemblies of the supported libraries.   
+and/or   
+<Reference Include="IBM.Data.Informix, Version=4.0.0.2, Culture=neutral, PublicKeyToken=7c307b91aa13d208, processorArchitecture=x86">
+and/or similar references   
 
-and with the using clause in .cs code file :   
-`IBM.Data.DB2;`  
+and with the using clause in .cs source files :   
+`using IBM.Data.DB2;`  
+`using IBM.Data.Informix;`  
    
 How can one notice such a configuration is required ?   
 When a IBM Data Server Provider for .NET provider persistence method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
- [MySql.Data]MySql.Data.MySqlClient.MySqlCommand.+ctor([mscorlib]System.String,[MySql.Data]MySql.Data.MySqlClient.MySqlConnection)   
- [MySql.Data]MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQuery()   
-similar for  [IBM.Data.DB2] symbols...  
+_ [MySql.Data]MySql.Data.MySqlClient.MySqlCommand.+ctor([mscorlib]System.String,[MySql.Data]MySql.Data.MySqlClient.MySqlConnection)   _
+ _[MySql.Data]MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQuery()   _
+similar for  [IBM.Data.DB2] or [IBM.Data.Informix] symbols...  
 (and more...) 
 
 
@@ -51,7 +54,8 @@ These persistence / data access methods need a definition for the security analy
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
 | IBM Data Server Provider for .NET | IBM.Data.DB2.DB2DataAdapter, DB2Command     | Not yet | Not yet |
-| IBM Data Server Provider for .NET | IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2DataAdapter, DB2Command| Not yet | Not yet |
+| IBM Data Server Provider for .NET | Data.Informix.IfxCommand,   _IfxDataAdapter_     | Not yet | Not yet |
+| IBM Data Server Provider for .NET | _IBM.Data.Informix.IfxDataAdapterIBM.Data.DB2.DB2Command, DB2DataAdapter_ | Not yet | Not yet |
 
 **Upside** (not yet supported) :  
 | Library name             | namespace or class               | support                           |
