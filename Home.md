@@ -37,10 +37,15 @@ and with the using clause in .cs source files :
 `using IBM.Data.Informix;`  
    
 How can one notice such a configuration is required ?   
-When a IBM Data Server Provider for .NET provider persistence method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
-_ [MySql.Data]MySql.Data.MySqlClient.MySqlCommand.+ctor([mscorlib]System.String,[MySql.Data]MySql.Data.MySqlClient.MySqlConnection)   _
- _[MySql.Data]MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQuery()   _
-similar for  [IBM.Data.DB2] or [IBM.Data.Informix] symbols...  
+When a IBM Data Server Provider for .NET provider method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Command.ExecuteNonQuery()    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Command.ExecuteReader()    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Command.get_Parameters()    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Command.set_CommandText([mscorlib]System.String)    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Connection.+ctor([mscorlib]System.String)    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Connection.Close()    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Connection.CreateCommand()    
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Connection.Open()    
 (and more...) 
 
 
