@@ -52,6 +52,8 @@ When a IBM Data Server Provider for .NET provider method is listed in the Securi
 It means the methods are external (no implementation = no .cs files) and no definition exist for the method's semantic.   
 These persistence / data access methods need a definition for the security analyzer to start a flaw search: this a Database.write type of method, access the database.     
 
+BTW, we recognize the CRUD methods `ExecuteNonQuery()` and `ExecuteReader()` (inherited and overloaded) of `ADO.NET IDbCommand interface`. [IDbCommand interface](https://docs.microsoft.com/fr-fr/dotnet/api/system.data.idbcommand?view=net-6.0)
+
    
 
 **List of supported libraries and classes** (partial support) for the last release :    
