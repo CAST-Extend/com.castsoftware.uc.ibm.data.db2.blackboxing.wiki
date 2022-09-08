@@ -26,18 +26,18 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 <a name="situation"></a>
 # In what situation should you install this extension?
 When your .NET application uses `IBM.Data.DB2` (the namespace for IBM Data Server Provider for .NET) as a persistence layer.    
-This can be detected with both a reference to and assemby or to a NuGet package in .csproj file:   
+This can be detected with both a reference to an assembly or to a NuGet package in .csproj or .vbproj project file, such as :    
 `<Reference Include="IBM.Data.DB2, Version=9.7.4.4, Culture=neutral, PublicKeyToken=7c307b91aa13d208, processorArchitecture=AMD64">`  
 and/or   
 <Reference Include="IBM.Data.Informix, Version=4.0.0.2, Culture=neutral, PublicKeyToken=7c307b91aa13d208, processorArchitecture=x86">
 and/or similar references   
 
-and with the using clause in .cs source files :   
+This can be also detected with the following `using clause` in .cs source files :   
 `using IBM.Data.DB2;`  
 `using IBM.Data.Informix;`  
    
-How can one notice such a configuration is required ?   
-When a IBM Data Server Provider for .NET provider method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
+Alternatively, after analysis, how can one notice such a configuration is required ?   
+When a IBM Data Server Provider for .NET provider method is listed in the `SecurityAnalysis log` in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
  [IBM.Data.DB2]IBM.Data.DB2.DB2Command.ExecuteNonQuery()    
  [IBM.Data.DB2]IBM.Data.DB2.DB2Command.ExecuteReader()    
  [IBM.Data.DB2]IBM.Data.DB2.DB2Command.get_Parameters()    
@@ -48,13 +48,14 @@ When a IBM Data Server Provider for .NET provider method is listed in the Securi
  [IBM.Data.DB2]IBM.Data.DB2.DB2Connection.Open()    
 (and more...) 
 
+Note: with release of Security Analyzer 1.0.3-funcrel and above, these messages will be enriched with the number of calls detected, like :   
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Command.ExecuteNonQuery() (12)   
+ [IBM.Data.DB2]IBM.Data.DB2.DB2Command.ExecuteReader() (15)    
 
-It means the methods are external (no implementation = no .cs files) and no definition exist for the method's semantic.   
-These persistence / data access methods need a definition for the security analyzer to start a flaw search: this a Database.write type of method, access the database.     
+It means the methods are **external** (no implementation = no .cs files) and **no definition** exist for the method's semantic.   
+These persistence / data access methods need a definition for the security analyzer to start a flaw search: this a CRUD method: it access the database.     
 
 BTW, we recognize the CRUD methods `ExecuteNonQuery()` and `ExecuteReader()` (inherited and overloaded) of `ADO.NET IDbCommand interface`. [IDbCommand interface](https://docs.microsoft.com/fr-fr/dotnet/api/system.data.idbcommand?view=net-6.0)
-
-   
 
 **List of supported libraries and classes** (partial support) for the last release :    
 
@@ -117,13 +118,12 @@ As for any analysis, the following checks must be performed in order to ensure c
 2020-09-03 08:56:56,403 [1] INFO  Validating IBM.Data.Informix.1.0.0       
 
 
-Please note that the .Net Analyzer (as of 1.4.10-funcrel) still produces a WARN message for this loading each target method definition (while DataflowRunner does not) :    
+Please note that the .Net Analyzer (as of 1.4.10-funcrel) still produces a WARN message for the loading of each target method definition (while DataflowRunner does not, which is better) :    
 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0), several times.      
 
 
-2) Check that the search **!!!Process flaw 7 of 25: SQL injection & Second order SQL injection & SQL injection through API requests (target=Database.write)** has couple of entrypoints (the number of calls to database target methods (sqlexecute, queryXYZ,...). This is the number of flaw searches.     
+2) Check that the search **!!!Process flaw 7 of 25: SQL injection & Second order SQL injection & SQL injection through API requests (target=Database.write)** has couple of entrypoints (the number of calls to database target methods (SqlExecute, executeScalar, queryXYZ,...). This is the number of flaw searches.     
 **`Tested= 0 entrypoints, Found= 0 flaws`**     (or very low number of targets) would be the sign that either the application does not use any support MySQL provider directly, or that the blackbox did not apply correctly.    
-
 
 
 <a name="expect"></a>
