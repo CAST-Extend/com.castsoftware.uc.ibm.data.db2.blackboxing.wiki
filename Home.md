@@ -158,6 +158,7 @@ none
 
 - Add definition for second order injection (Network.readDatabase)   
 - define additional classes/methods (see comments in blackbox files)   
+- especially, add IBM.Data.DB2.DB2XmlAdapter : see https://www.ibm.com/docs/en/db2/11.1?topic=dc-methods-21  --> method FillSQL
 - methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
 
 
