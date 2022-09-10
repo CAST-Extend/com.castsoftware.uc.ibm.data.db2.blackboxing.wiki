@@ -60,12 +60,13 @@ These persistence / data access methods need a definition for the security analy
 
 BTW, we recognize the CRUD methods `ExecuteNonQuery()` and `ExecuteReader()` (inherited and overloaded) of `ADO.NET IDbCommand interface`. [IDbCommand interface](https://docs.microsoft.com/fr-fr/dotnet/api/system.data.idbcommand?view=net-6.0)
 
-**List of supported libraries and classes** (partial support) for the last release :    
+**List of supported libraries and classes** for the last release :    
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
 | IBM Data Server Provider for .NET | IBM.Data.DB2.DB2Command, DB2DataAdapter           | Not yet | Not yet |
 | IBM Data Server Provider for .NET | IBM.Data.Informix.IfxCommand,   _IfxDataAdapter_  | Not yet | Not yet |
+| IBM Data Server Provider for .NET Core | IBM.Data.DB2.Core.DB2Command, DB2DataAdapter | Not yet | Not yet |
 
 **Upside** (not yet supported) :  
 | Library name             | namespace or class               | support                           |
