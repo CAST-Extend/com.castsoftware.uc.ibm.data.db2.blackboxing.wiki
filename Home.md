@@ -35,6 +35,9 @@ and/or similar references
 This can be also detected with the following `using clause` in .cs source files :   
 `using IBM.Data.DB2;`  
 `using IBM.Data.Informix;`  
+
+This can be also detected with the following `Imports clause` in VB.NET source files :   
+`Imports IBM.Data.DB2`   
    
 Alternatively, after analysis, how can one notice such a configuration is required ?   
 When a IBM Data Server Provider for .NET provider method is listed in the `SecurityAnalysis log` in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
@@ -153,12 +156,16 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 
-- define additional methods (see comments in blackbox files)
+- Add definition for second order injection (Network.readDatabase)   
+- define additional classes/methods (see comments in blackbox files)   
 - methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
 
-   
 
 ## Release Notes
 
 ## Version 1.0.0 Release Notes
 * Initial extension, with partial support for IBM.Data.DB2.DB2DataAdapter, IBM.Data.DB2.DB2Command , IBM.Data.Informix.IfxCommand classes   
+
+## Version 1.1.0 Release Notes
+* Enhanced coverage, with full support for IBM.Data.DB2.DB2DataAdapter, IBM.Data.DB2.DB2Command , IBM.Data.Informix.IfxCommand classes   
+* Additional support, for IBM.Data.DB2.Core, with full support for IBM.Data.DB2.Core.DB2DataAdapter, IBM.Data.DB2.Core.DB2Command classes   
