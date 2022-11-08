@@ -64,9 +64,9 @@ BTW, we recognize the CRUD methods `ExecuteNonQuery()` and `ExecuteReader()` (in
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
-| IBM Data Server Provider for .NET | IBM.Data.DB2.DB2Command, DB2DataAdapter           | SecAna 1.0.x TBD | 1.4.11-funcrel |
-| IBM Data Server Provider for .NET | IBM.Data.Informix.IfxCommand,   _IfxDataAdapter_  | SecAna 1.0.x TBD | 1.4.11-funcrel |
-| IBM Data Server Provider for .NET Core | IBM.Data.DB2.Core.DB2Command, DB2DataAdapter | SecAna 1.0.x TBD | 1.4.11-funcrel |
+| IBM Data Server Provider for .NET | IBM.Data.DB2.DB2Command, DB2DataAdapter           | SecAna 1.0.3-funcrel | 1.4.11-funcrel |
+| IBM Data Server Provider for .NET | IBM.Data.Informix.IfxCommand,   _IfxDataAdapter_  | SecAna 1.0.3-funcrel | 1.4.11-funcrel |
+| IBM Data Server Provider for .NET Core | IBM.Data.DB2.Core.DB2Command, DB2DataAdapter | SecAna 1.0.3-funcrel | 1.4.11-funcrel |
 
 **Upside** (not yet supported) :  
 | Library name             | namespace or class               | support                           |
