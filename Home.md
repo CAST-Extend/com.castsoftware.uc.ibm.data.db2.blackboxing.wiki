@@ -71,8 +71,8 @@ BTW, we recognize the CRUD methods `ExecuteNonQuery()` and `ExecuteReader()` (in
 **Upside** (not yet supported) :  
 | Library name             | namespace or class               | support                           |
 | -------------------------|:-------------------------------- |:--------------------------------- |
-|                          |                                  |                                   |  
-
+| IBM.Data.DB2.iSeries     | IBM.Data.DB2.iSeries.iDB2Command     |   Not yet                     |  
+| IBM.Data.DB2.iSeries     | IBM.Data.DB2.iSeries.iDB2DataAdapter |   Not yet                     | 
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
