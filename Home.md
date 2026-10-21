@@ -73,11 +73,11 @@ BTW, we recognize the CRUD methods `ExecuteNonQuery()` and `ExecuteReader()` (in
 | -------------------------|:-------------------------------- |:--------------------------------- |
 | IBM.Data.DB2.iSeries     | IBM.Data.DB2.iSeries.iDB2Command     |   Not yet                     |  
 | IBM.Data.DB2.iSeries     | IBM.Data.DB2.iSeries.iDB2DataAdapter |   Not yet                     | 
-
+| Net.IBM.Data.Db2         | IBM.Data.Db2                         |   Not yet                     |
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
 
-This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
+This extension is compatible with **all AIP versions from 8.3.3 and 8.4.0** and above, and will be also in future versions.
 
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
